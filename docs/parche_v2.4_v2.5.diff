@@ -1,0 +1,552 @@
+--- v2.4
++++ v2.5
+@@ -2,7 +2,7 @@
+ title: 'Obstrucciones a la Independencia Algebraica de $\pi$ y $e$: D-módulos Mixtos, Motivos Exponenciales y la Barrera Regular--Irregular'
+ subtitle: 'Anatomía de las obstrucciones que impiden el paso de independencia funcional a independencia aritmética'
+ author: 'José Anselmo Blanco Escalante'
+-date: "1 de junio de 2026"
++date: "30 de noviembre de 2026 (versión 2.5)"
+ lang: es
+ numbersections: true
+ toc: true
+@@ -60,10 +60,11 @@
+ Tercera, la construcción y análisis explícito del D-módulo
+ $\widehat{M}_\pi = \mathrm{FL}(M_\pi)$, la transformada de
+ Fourier--Laplace del módulo de Picard--Fuchs de la familia de Legendre,
+-que exhibe pendientes mixtas $\{0,1\}$, es indescomponible, y cuya
+-constante de Stokes $C_{\mathrm{Stokes}}$ mezcla la geometría elíptica
+-de $\pi$ con el factor exponencial de forma intrínsecamente no
+-factorizable. Cuarta, evidencia computacional negativa a 600 dígitos de precisión
++que exhibe pendientes mixtas $\{0,1\}$, es indescomponible, y al que se
++asocia el invariante numérico $C_{\mathrm{Stokes}} = 2.31485\ldots$
++(integral regularizada cuya interpretación como constante de Stokes de
++$\widehat{M}_\pi$ requiere una corrección de contorno y no se usa en
++ninguna deducción de trascendencia). Cuarta, evidencia computacional negativa a 600 dígitos de precisión
+ (biblioteca \texttt{mpmath}): el test PSLQ no encontró relación entera
+ de la forma $\sum_i n_i x_i = 0$ con $|n_i| \leq 10{,}000$ en el
+ vector $(1, C_{\mathrm{Stokes}}, \Omega_1, e, \pi,
+@@ -137,8 +138,10 @@
+   propiedades no documentadas en la literatura.
+ - Sí demuestra la ausencia de morfismos cruzados en la categoría de
+   motivos exponenciales mediante un resultado técnico concreto.
+-- Sí proporciona evidencia computacional de la independencia de una
+-  nueva constante trascendente ($C_{\mathrm{Stokes}}$).
++- Sí proporciona evidencia computacional limitada (PSLQ lineal, sin
++  relación encontrada) a favor de $\mathcal{H}_{\mathrm{Stokes}}$ para el
++  invariante numérico $C_{\mathrm{Stokes}}$; no se demuestra que sea
++  trascendente ni independiente de $\{\Omega_1, e, \pi\}$.
+ - Sí identifica la Split Semi-Elliptic Conjecture de Bertolin--Waldschmidt
+   como la única hipótesis intermedia viable entre los resultados conocidos
+   y la independencia de $\pi$ y $e$.
+@@ -193,8 +196,10 @@
+ **Proposición 3.1** `[TEOREMA]`**.**  $G_{\mathrm{diff}}(M_{\pi,e}/\mathbb{C}(t,s))
+ \cong SL_2(\mathbb{C}) \times \mathbb{G}_m(\mathbb{C})$.
+ 
+-*Esquema.* $G_{\mathrm{diff}}(M_\pi) = SL_2(\mathbb{C})$ por Katz
+-[@katz1990exponential, Thm. 3.2.1] y $G_{\mathrm{diff}}(M_e) = \mathbb{G}_m$
++*Esquema.* $G_{\mathrm{diff}}(M_\pi) = SL_2(\mathbb{C})$ por la teoría
++estándar de monodromía de la ecuación hipergeométrica de Gauss (marco
++general en [@katz1990exponential]; no se cita aquí un número de teorema
++concreto) y $G_{\mathrm{diff}}(M_e) = \mathbb{G}_m$
+ por cálculo directo. La separabilidad de soluciones y
+ $\mathrm{Hom}_{\mathcal{D}}(M_\pi, M_e) = 0$ (irreducibilidad de $M_\pi$
+ más diferencia de rangos) dan el producto. $\square$
+@@ -208,31 +213,60 @@
+ 
+ ## Imposibilidad de acoplamiento en productos externos
+ 
+-La factorización del producto externo es intrínseca e inevitable:
++La factorización del producto externo es intrínseca e inevitable en el
++caso exponencial lineal:
+ 
+-**Proposición 3.2** `[TEOREMA]`**.** Sea $f \in \overline{\mathbb{Q}}[s]$
+-cualquier polinomio. El producto externo $M_\pi \boxtimes M_e^{(f)}$,
+-donde $M_e^{(f)} = \mathcal{D}_T/\mathcal{D}_T(\partial_s - f'(s))$,
+-satisface:
+-$$\mathrm{Ext}^1_{D\text{-mod}}(M_e^{(f)}, M_\pi) = 0.$$
++**Proposición 3.2** `[TEOREMA]` **(caso lineal).** Sea
++$f(s) = as + b$ con $a \in \overline{\mathbb{Q}}^{\times}$ y
++$b \in \overline{\mathbb{Q}}$ (en particular $f(s)=s$, que da
++$M_e^{(f)} = M_e$). Sea
++$M_e^{(f)} = \mathcal{D}_T/\mathcal{D}_T(\partial_s - f'(s)) =
++\mathcal{D}_T/\mathcal{D}_T(\partial_s - a)$, y sean $M_\pi$ y $M_e^{(f)}$
++entendidos como sus pullbacks a $S \times T$. Entonces
++$$\mathrm{Ext}^1_{\mathcal{D}_{S\times T}\text{-mod}}(M_e^{(f)}, M_\pi) = 0.$$
+ En consecuencia, toda extensión de $M_e^{(f)}$ por $M_\pi$ en la categoría
+ de D-módulos holónomos es trivial (split).
+ 
+-*Esquema.* Por la fórmula de Künneth para cohomología de de Rham de
+-D-módulos integrables (Borel et al. 1987, Chap. VI; véase también
+-Kashiwara 1984, Thm. 3.2.1):
++**Lema 3.2a** `[TEOREMA]` **.** Sea $a \in \mathbb{C}^{\times}$. El operador
++$\partial_s + a$ es biyectivo sobre $\mathbb{C}[s]$.
++
++*Demostración.* $(\partial_s + a)s^n = a s^n + n s^{n-1}$: el operador
++preserva el grado y multiplica el coeficiente principal por $a \neq 0$,
++es decir, es triangular con diagonal $a$ en la base de monomios. $\square$
++
++*Demostración de la Proposición 3.2.* Ambos factores son conexiones
++integrables, luego $\mathrm{Ext}^1(M_e^{(f)}, M_\pi) =
++H^1_{\mathrm{dR}}(S \times T, M_\pi \boxtimes (M_e^{(f)})^\vee)$. Por la
++fórmula de Künneth estándar para la cohomología de de Rham algebraica
++de conexiones integrables [@borel1987algebraic]:
+ $$H^1_{\mathrm{dR}}(S \times T, M_\pi \boxtimes (M_e^{(f)})^\vee)
+ \cong \bigoplus_{i+j=1} H^i_{\mathrm{dR}}(S, M_\pi) \otimes
+ H^j_{\mathrm{dR}}(T, (M_e^{(f)})^\vee).$$
+ 
+ - $M_\pi$ es irreducible de rango 2, luego $H^0_{\mathrm{dR}}(S, M_\pi) = 0$.
+-  Por la fórmula de Euler--Poincaré (Kashiwara), $\chi_{\mathrm{dR}}(M_\pi) = 1$,
+-  así que $\dim H^1_{\mathrm{dR}}(S, M_\pi) = 1$.
+-- $(M_e^{(f)})^\vee = \mathcal{D}_T/\mathcal{D}_T(\partial_s + f'(s))$.
+-  El operador $\partial_s + f'(s)$ es sobreyectivo sobre $\mathbb{C}[s]$,
+-  luego $H^0_{\mathrm{dR}} = H^1_{\mathrm{dR}} = 0$.
+-
+-Por tanto el producto tensorial es cero. $\square$
++  (Su $H^1_{\mathrm{dR}}$ tiene dimensión finita, en concreto
++  $2 = -\mathrm{rango}\cdot\chi_{\mathrm{top}}(S)$ por la comparación
++  de Deligne [@deligne1970equations]; este valor no interviene en la
++  conclusión.)
++- $(M_e^{(f)})^\vee = \mathcal{D}_T/\mathcal{D}_T(\partial_s + a)$ con
++  $a \neq 0$. Por el Lema 3.2a, $\partial_s + a$ es inyectivo y
++  sobreyectivo sobre $\mathbb{C}[s]$, luego
++  $H^0_{\mathrm{dR}}(T, (M_e^{(f)})^\vee) = H^1_{\mathrm{dR}}(T, (M_e^{(f)})^\vee) = 0$.
++
++Todos los sumandos de Künneth se anulan, por tanto $\mathrm{Ext}^1 = 0$. $\square$
++
++**Observación 3.2'** `[ALCANCE]` **.** La versión 2.4 enunciaba la
++proposición para todo polinomio $f$, justificándola con que
++$\partial_s + f'(s)$ es sobreyectivo sobre $\mathbb{C}[s]$. Esa
++justificación es falsa fuera del caso lineal: para $f(s) = s^2/2$
++(es decir $f'(s) = s$), el operador $\partial_s + s$ eleva el grado en una
++unidad, de modo que la ecuación $(\partial_s + s)q = 1$ no tiene solución
++polinomial y $H^1_{\mathrm{dR}}(T, (M_e^{(f)})^\vee) \neq 0$. La
++proposición tampoco vale para $a = 0$ ($f$ constante,
++$M_e^{(f)} = \mathcal{O}_T$): entonces $H^0_{\mathrm{dR}}(T, \cdot) =
++\mathbb{C}$ y $\mathrm{Ext}^1 \cong H^1_{\mathrm{dR}}(S, M_\pi) \neq 0$.
++Este trabajo solo usa la Proposición 3.2 para $f(s) = s$ y no afirma
++nada para $f$ no lineal.
+ 
+ **Corolario 3.3.** El acoplamiento genuino entre geometría elíptica y
+ exponencial requiere abandonar el marco del producto externo y construir
+@@ -487,7 +521,7 @@
+ 
+ ## Motivación: romper la factorización trivial
+ 
+-La Proposición 3.2 demuestra que el producto externo $M_\pi \boxtimes M_e$
++La Proposición 3.2 (caso $f(s)=s$) demuestra que el producto externo $M_\pi \boxtimes M_e$
+ no admite extensiones no split en la categoría de D-módulos. Para
+ construir un objeto donde la geometría elíptica y la exponencial
+ interactúen de forma no separable, es necesario abandonar el marco del
+@@ -496,12 +530,23 @@
+ 
+ ## Construcción explícita
+ 
+-Sea $L_\pi = 4t(t-1)\partial_t^2 + 4(2t-1)\partial_t + 1$ el operador
+-de Picard--Fuchs. La transformada de Fourier--Laplace actúa en el álgebra
+-de Weyl mediante $(t, \partial_t) \mapsto (\partial_s, -s)$, produciendo:
+-
+-$$\mathrm{FL}(L_\pi) = -s^2\partial_s^2 + (s^2 - 2s)\partial_s
+-+ \left(s - \tfrac{9}{4}\right).$$
++Sea $L_\pi = 4t(t-1)\partial_t^2 + 4(2t-1)\partial_t + 1
++= 4t^2\partial_t^2 - 4t\partial_t^2 + 8t\partial_t - 4\partial_t + 1$
++el operador de Picard--Fuchs. La transformada de Fourier--Laplace actúa
++en el álgebra de Weyl ($[\partial_s, s] = 1$) mediante
++$(t, \partial_t) \mapsto (\partial_s, -s)$, es decir,
++$t^a\partial_t^b \mapsto \partial_s^a\,(-s)^b$. Con las reglas de
++conmutación $\partial_s s = s\partial_s + 1$,
++$\partial_s s^2 = s^2\partial_s + 2s$ y
++$\partial_s^2 s^2 = s^2\partial_s^2 + 4s\partial_s + 2$:
++$$\mathrm{FL}(L_\pi) = 4\partial_s^2 s^2 - 4\partial_s s^2 - 8\partial_s s + 4s + 1
++= 4s^2\partial_s^2 - 4s^2\partial_s + 8s\partial_s - 4s + 1.$$
++Como $-4$ es una unidad de $\mathcal{D}_s$ (constante no nula), el mismo
++ideal izquierdo está generado por
++$$-\tfrac{1}{4}\,\mathrm{FL}(L_\pi) = -s^2\partial_s^2 + (s^2 - 2s)\partial_s
+++ \left(s - \tfrac{1}{4}\right).$$
++(En la variable $\theta = s\partial_s$ este operador es
++$-\theta^2 - \theta + s(\theta + 1) - \tfrac14$.)
+ 
+ Definimos $\widehat{M}_\pi := \mathcal{D}_s / \mathcal{D}_s \cdot \mathrm{FL}(L_\pi)$.
+ 
+@@ -520,14 +565,32 @@
+ $\mathcal{D}$-módulo: el Fourier--Laplace de un módulo de Galois
+ irreducible es irreducible [@malgrange1991equations; @laumon1987transformation; @katz1985transformation].
+ 
+-*(iii) Soluciones.* La solución regular de $\widehat{M}_\pi$ es la
+-transformada de Laplace del período elíptico:
++*(iii) Transformada de Laplace truncada y términos de borde.*
++Sea
+ $$y_{\mathrm{reg}}(s) = \int_0^1 {}_2F_1\!\left(\tfrac{1}{2},\tfrac{1}{2};1;t\right)
+ e^{st}\, dt.$$
+-
+-Para $s = 1$, esta integral involucra simultáneamente $\omega(t)$
+-(cuya integral sobre $[0,1]$ está relacionada con $\Omega_1$) y $e^t$
+-(cuya evaluación en $t = 1$ da $e$).
++Esta función **no** es una solución homogénea de $\widehat{M}_\pi$. Al
++integrar por partes aparecen términos de borde: con
++$a_2 = 4t(t-1)$, $\psi = e^{st}$ y $\varphi = {}_2F_1(\tfrac12,\tfrac12;1;t)$,
++$$\mathrm{FL}(L_\pi)\,y_{\mathrm{reg}}(s) = -\Big[a_2\varphi'\psi - a_2\varphi\psi'\Big]_{t=0}^{t=1}
++= \frac{4}{\pi}\,e^{s},
++\qquad\text{es decir}\qquad
++\Big(-\tfrac14\,\mathrm{FL}(L_\pi)\Big)\,y_{\mathrm{reg}}(s) = -\frac{1}{\pi}\,e^{s}.$$
++El segundo miembro procede únicamente del extremo $t=1$: allí
++$\varphi \sim -\tfrac1\pi\ln(1-t)$, de modo que $a_2\varphi' \to -4/\pi$
++mientras que $a_2\varphi \to 0$; en $t=0$ ambos términos se anulan.
++`[RESULTADO TÉCNICO]` La identidad fue comprobada numéricamente
++(\texttt{mpmath}, 60 dígitos, $s \in \{0.5,\,1,\,2,\,-1.3\}$): el
++cociente entre el residuo y $-e^s/\pi$ es $1$ a precisión de máquina
++en los cuatro puntos. Como $(\partial_s - 1)e^s = 0$, $y_{\mathrm{reg}}$
++sí es solución de un operador de orden 3, pero no de $\widehat{M}_\pi$.
++Obtener una solución homogénea requiere cambiar el contorno de
++integración de modo que los términos de borde se anulen (por ejemplo, un
++contorno de tipo bucle); esa construcción no se realiza aquí.
++
++Para $s = 1$, el valor $y_{\mathrm{reg}}(1) = C_{\mathrm{Stokes}}$ mezcla
++$\omega(t)$ y $e^t$ en el integrando; esto es una propiedad del
++integrando, no una relación aritmética entre $\Omega_1$ y $e$.
+ 
+ *(iv) Comparación con objetos anteriores.* `[TEOREMA]`
+ 
+@@ -542,15 +605,28 @@
+ pendientes mixtas $\{0,1\}$: parte regular y parte exponencial en la
+ misma conexión, sin factorización trivial.
+ 
+-## La constante de Stokes y su novedad aritmética
++## El invariante $C_{\mathrm{Stokes}}$ y su novedad aritmética
+ 
+-Al cruzar la dirección de Stokes $\arg(s) = 0$ en $s \to \infty$,
+-la solución regular experimenta un salto:
+-$$y_{\mathrm{reg}}^{(+)} = y_{\mathrm{reg}}^{(-)}
+-+ C_{\mathrm{Stokes}} \cdot y_{\mathrm{irr}},$$
+-donde la **constante de Stokes** es:
++Definimos el número real
+ $$C_{\mathrm{Stokes}}
+-:= \int_0^1 {}_2F_1\!\left(\tfrac{1}{2},\tfrac{1}{2};1;t\right) e^t\, dt.$$
++:= \int_0^1 {}_2F_1\!\left(\tfrac{1}{2},\tfrac{1}{2};1;t\right) e^t\, dt
++= y_{\mathrm{reg}}(1).$$
++La integral converge: ${}_2F_1(\tfrac12,\tfrac12;1;t)$ diverge solo
++logarítmicamente en $t=1$.
++
++**Corrección sobre su interpretación.** Como se vio en la Proposición
++7.1 (iii), $y_{\mathrm{reg}}$ no satisface
++$\widehat{M}_\pi\, y_{\mathrm{reg}} = 0$ de forma homogénea: al integrar
++por partes sobre $[0,1]$ aparece el término de borde
++$-e^{s}/\pi$ (para el generador normalizado). Para obtener una solución
++homogénea haría falta un contorno de Pochhammer o una regularización
++equivalente. En consecuencia, identificar $C_{\mathrm{Stokes}}$ con una
++constante de Stokes de $\widehat{M}_\pi$ es heurístico: **$C_{\mathrm{Stokes}}$
++es el invariante numérico ($2.31485\ldots$) asociado a la integral
++regularizada, cuya interpretación como constante de Stokes de
++$\widehat{M}_\pi$ requiere la corrección de contorno indicada.** Este
++trabajo no usa esa interpretación en ninguna deducción de trascendencia;
++$C_{\mathrm{Stokes}}$ se mantiene como invariante numérico bien definido.
+ La teoría general de $\mathcal{D}$-módulos salvajes que subyace a esta
+ construcción está desarrollada en [@mochizuki2011wild]. Para el marco
+ general de motivos mixtos véase [@andre2004motifs], y para la noción de
+@@ -568,9 +644,18 @@
+ C_{\mathrm{Stokes}}\cdot\Omega_1, C_{\mathrm{Stokes}}\cdot e,
+ \Omega_1\cdot e)$. **Resultado: ninguna relación encontrada.**
+ 
+-Adicionalmente, la búsqueda exhaustiva de relaciones lineales y
+-cuadráticas con coeficientes enteros en $[-5, 5]$ también arrojó
+-resultado negativo.
++Este resultado descarta relaciones lineales enteras
++$\sum_i n_i x_i = 0$ con $|n_i| \leq 10{,}000$ para ese vector concreto
++de 8 números (que incluye los tres productos cruzados de grado 2
++indicados). **No** implica independencia lineal sobre $\mathbb{Q}$ ni
++sobre $\overline{\mathbb{Q}}$, no descarta relaciones con coeficientes
++mayores, no descarta relaciones polinómicas de grado $\geq 2$ en
++general, y por tanto no implica $\mathrm{trdeg} = 2$. Se presenta solo
++como chequeo de plausibilidad para $\mathcal{H}_{\mathrm{Stokes}}$:
++$C_{\mathrm{Stokes}} \notin \overline{\mathbb{Q}}(\Omega_1, e)$. (Para la
++versión 2.5 se reejecutó el test a 100 dígitos con \texttt{tol=1e-50} y
++\texttt{maxcoeff=10000}: resultado \texttt{None}, y prefijo
++$C_{\mathrm{Stokes}} = 2.31485\ldots$ confirmado.)
+ 
+ **Conjetura 7.2** ($\mathcal{H}_{\mathrm{Stokes}}$) `[CONJETURA]`**.**
+ $$C_{\mathrm{Stokes}} \notin \overline{\mathbb{Q}}(\Omega_1, e).$$
+@@ -651,26 +736,71 @@
+ ## Candidato 6: la Split Semi-Elliptic Conjecture
+ 
+ **Candidato 6: Split Semi-Elliptic Conjecture (Bertolin--Waldschmidt, 2025).**
+-En el paper *Variations on Schanuel's Conjecture for elliptic and
+-quasi-elliptic functions I* (2025), Bertolin y Waldschmidt formulan la
+-conjetura split para $G = \mathbb{G}_m \times E$. Evaluada en el punto
+-$(O,1) \in E_{-1} \times \mathbb{G}_m$, esta conjetura predice:
+-$$\mathrm{trdeg}_{\overline{\mathbb{Q}}}\, \overline{\mathbb{Q}}(\Omega_1, 2\pi i, e) = 3.$$
++En [@bertolinwaldschmidt2025], Bertolin y Waldschmidt formulan, para el
++grupo $G = \mathbb{G}_m \times E$ (extensión trivial de una curva
++elíptica $E$ por $\mathbb{G}_m$), una conjetura à la Schanuel, y prueban
++que es equivalente a la Conjetura de Períodos de Grothendieck--André
++(GPC) aplicada a un 1-motivo adecuado. La conjetura se enuncia para
++números complejos $t_1, \ldots, t_s$ $\mathbb{Q}$-linealmente
++independientes y $p_1, \ldots, p_n \in \mathbb{C} \setminus \Omega$
++$k$-linealmente independientes.
++
++**Corrección de la instancia (v2.5).** Las versiones anteriores de este
++trabajo evaluaban la conjetura «en el punto
++$(O,1) \in E_{-1} \times \mathbb{G}_m$» y afirmaban que predecía
++$\mathrm{trdeg}_{\overline{\mathbb{Q}}}\,\overline{\mathbb{Q}}(\Omega_1, 2\pi i, e) = 3$.
++Esa formulación era incorrecta tal como estaba escrita: $(O,1)$ es el
++**elemento neutro** de $E_{-1} \times \mathbb{G}_m$. El 1-motivo
++$[\mathbb{Z} \to E_{-1} \times \mathbb{G}_m,\ 1 \mapsto (O,1)]$ es el
++1-motivo split trivial; sus períodos son $\Omega_1$, $\Omega_2 = i\Omega_1$
++y $2\pi i$, el número $e$ no es período suyo y su GPC no aporta
++información sobre $e$. Además el punto neutro no satisface las
++hipótesis de independencia lineal de la conjetura. Se elimina, por
++tanto, toda afirmación del tipo «la conjetura en $(O,1)$ implica
++$\mathrm{trdeg}(\pi, e) = 2$».
++
++**La instancia que sí corresponde (condicional).** Lo que se pretendía es
++el 1-motivo cuya componente tórica es el punto $e = e^{t_1}$ con
++$t_1 = 1$ (aquí «1» es el *logaritmo* $t_1$, no la coordenada en
++$\mathbb{G}_m$):
++$$M_e := [\mathbb{Z} \to E_{-1} \times \mathbb{G}_m,\ 1 \mapsto (O,\, e^{t_1})],
++\qquad t_1 = 1.$$
++Según [@bertolin2025schanuel, Ej. 5.2(a) y Teor. 5.3], un 1-motivo de este
++tipo genera la misma categoría tannakiana que
++$[0 \to E_{-1}] \oplus [\mathbb{Z} \to \mathbb{G}_m,\ 1 \mapsto e]$ y,
++siendo $E_{-1}$ de tipo CM por $\mathbb{Q}(i)$ y $t_1 \notin 2\pi i\mathbb{Q}$,
++$\dim G_{\mathrm{mot}}(M_e) = 2 + 1 = 3$. Su cuerpo de definición contiene
++a $e$ (no es un 1-motivo sobre $\overline{\mathbb{Q}}$), y la GPC en su
++forma de desigualdad predice que el cuerpo generado por $e$, los
++períodos de $E_{-1}$ y $2\pi i$ tiene grado de trascendencia al menos 3.
+ 
+ **Proposición 8.2** `[HEURÍSTICA]`**.** Sea $\mathcal{H}$ el enunciado:
+ 
+-> **($\mathcal{H}$)** La Split Semi-Elliptic Conjecture es cierta para la
+-> extensión trivial $E_{-1} \times \mathbb{G}_m$ evaluada en $(O,1)$.
++> **($\mathcal{H}$)** La GPC (forma de desigualdad
++> $\mathrm{trdeg} \geq \dim G_{\mathrm{mot}}$) se cumple para el 1-motivo
++> $M_e$.
+ 
+ Entonces:
+-1. $\mathcal{H}$ implica $e \notin \overline{\mathbb{Q}}(\Omega_1, 2\pi i) \supseteq \overline{\mathbb{Q}}(\pi)$, luego $\mathrm{trdeg}_{\overline{\mathbb{Q}}}(\pi,e)=2$.
+-2. $\mathcal{H}$ es una instancia particular de la Conjetura de Períodos
+-de Grothendieck--André para 1-motivos mixtos, no una universal sobre
+-todos los complejos.
++1. $\mathcal{H}$ implica $\mathrm{trdeg}_{\overline{\mathbb{Q}}}\,\overline{\mathbb{Q}}(\Omega_1, 2\pi i, e) = 3$;
++   como $\mathrm{trdeg}_{\overline{\mathbb{Q}}}\,\overline{\mathbb{Q}}(\Omega_1, 2\pi i) = 2$
++   (Chudnovsky; véase [@bertolin2025schanuel, Ej. 5.5(1)]) y
++   $\pi \in \overline{\mathbb{Q}}(2\pi i)$, se seguiría
++   $e \notin \overline{\overline{\mathbb{Q}}(\pi)}$, es decir,
++   $\mathrm{trdeg}_{\overline{\mathbb{Q}}}(\pi, e) = 2$. **Esta implicación
++   es condicional a $\mathcal{H}$, que está abierta.**
++2. $\mathcal{H}$ es un caso particular de la GPC para 1-motivos de la
++   forma $[\mathbb{Z} \to \mathbb{G}_m^s \times E^n]$ tratados en
++   [@bertolinwaldschmidt2025], no una conjetura universal sobre todos los
++   complejos. Su reformulación exacta como instancia de la Conjetura 2.1
++   de Bertolin--Waldschmidt exige elegir la tupla
++   $(s, n, t_j, p_i)$ y verificar sus hipótesis; **esa tupla no se
++   escribe en este trabajo** y queda como tarea pendiente.
+ 3. Bertolin (2025) demostró la GPC para 1-motivos con parte abeliana
+-CM y puntos de torsión. El punto $(O,1)$ tiene orden infinito en
+-$\mathbb{G}_m$, por lo que $\mathcal{H}$ cae **fuera** del alcance
+-demostrado.
++   CM de invariantes algebraicos y *puntos de torsión* (es decir, con
++   $q_j, p_i \in \Omega \otimes \mathbb{Q}$ y $t_{ij} \in 2\pi i\mathbb{Q}$)
++   [@bertolin2025schanuel]. En $M_e$ se tiene $t_1 = 1 \notin 2\pi i\mathbb{Q}$,
++   es decir, $e$ tiene orden infinito en $\mathbb{G}_m$, por lo que
++   $\mathcal{H}$ cae **fuera** del alcance demostrado.
+ 
+ **¿Es $\mathcal{H}$ estrictamente más débil que Schanuel?**
+ `[HEURÍSTICA FUERTE]` Sí. La equivalencia de Bertolin (2002, 2025)
+@@ -681,7 +811,8 @@
+ tanto, $\mathcal{H}$ es plausiblmente más débil.
+ 
+ **Veredicto.** La Split Semi-Elliptic Conjecture es el único candidato
+-intermedio viable identificado. No es tautológica respecto a
++intermedio viable identificado, con la salvedad de que su instancia debe
++formularse como $M_e$ y no como «$(O,1)$» (véase arriba). No es tautológica respecto a
+ $\mathrm{trdeg}(\pi,e)=2$, su dificultad está precisamente en el punto
+ de orden infinito de $\mathbb{G}_m$, y conecta directamente con el
+ programa de motivos exponenciales.
+@@ -740,12 +871,15 @@
+ 
+ | Resultado | Estado | Referencia |
+ |-----------|--------|------------|
+-| GPC para 1-motivos con torsión CM | Demostrado | Bertolin 2025 [@bertolin2025schanuel] |
+-| GPC para productos de curvas CM | Demostrado | Kahn 2025 [@kahn2025fullness] |
+-| GPC para Kummer de $E_{\mathrm{CM}}^2$ | Demostrado | Kawabe 2026 [@kawabe2026kummer] |
++| GPC para 1-motivos con parte abeliana CM (invariantes algebraicos) y puntos de torsión | Demostrado | Bertolin 2025 [@bertolin2025schanuel] |
++| Conjeturas de plenitud (incluye de Rham--Betti, «GPC débil») para productos de curvas elípticas | Demostrado | Kahn 2025 [@kahn2025fullness] |
++| GPC para Kummer de $E_{\mathrm{CM}}^2$ | Demostrado | Kawabe 2023 [@kawabe2023kummer] |
+ | GPC-V para $h^1(E_{-1}) \oplus \mathrm{Exp}(1)$ | **Abierto** | Este trabajo delimita la brecha |
+ 
+-Los avances recientes cierran la GPC para motivos abelianos puros. El
++Los avances recientes cubren solo casos muy particulares de motivos
++abelianos puros (curva elíptica CM [Chudnovsky], Kummer de $E_{\mathrm{CM}}^2$,
++y la plenitud de Kahn para productos de curvas elípticas); la GPC general
++permanece abierta. El
+ paso a motivos mixtos con componente exponencial no de torsión es la
+ frontera activa de 2025--2026, y el objeto $h^1(E_{-1}) \oplus \mathrm{Exp}(1)$
+ es el caso mínimo no cubierto.
+@@ -759,9 +893,9 @@
+ $\mathbb{Q}$. Esta es la formulación más fuerte actualmente en la
+ literatura sobre motivos exponenciales.
+ 
+-Para la conclusión de este trabajo ---que
+-$\mathrm{trdeg}_{\mathbb{Q}}(\pi, e) = 2$--- basta una versión
+-estrictamente más débil: la desigualdad
++Para obtener la implicación condicional discutida en este trabajo
++---$\mathrm{trdeg}_{\mathbb{Q}}(\pi, e) = 2$ bajo GPC-V, que no está
++demostrada--- basta una versión estrictamente más débil: la desigualdad
+ $$\dim_{\mathbb{Q}} G_{\mathrm{mot}}(M) \leq
+ \mathrm{trdeg}_{\mathbb{Q}}\, K(M)$$
+ para $M = h^1(E_{-1}) \oplus \mathrm{Exp}(1)$, combinada con la
+@@ -781,7 +915,7 @@
+ 
+ **Línea 1 --- Construcción motivica.** Verificar si
+ $\widehat{M}_\pi \in \mathcal{M}^{\exp}(k)$ como objeto de la categoría
+-tannakiana. La convolución aditiva de Fresán--Jossen (Cap. 8 de
++tannakiana. La convolución aditiva de Fresán--Jossen (§2.4 y §9.3 de
+ [@fresan2019exponential]) y la compatibilidad de Laumon con estructura
+ de Hodge exponencial son las herramientas candidatas. Si $\widehat{M}_\pi$
+ es un motivo exponencial, su realización Betti está bien definida y sus
+@@ -813,17 +947,19 @@
+   $P: \mathcal{M}^{\exp}(k) \to \mathrm{Perv}_0$ es conservativo sobre
+   morfismos con dominio clásico. Si se demuestra, fortalece el Lema de
+   §6.2 y da más control sobre el grupo motivico.
+-- **Teoría de Hodge irregular (Sabbah--Yu 2015):** Usar la estructura
++- **Teoría de Hodge irregular (Sabbah--Yu 2015 [@sabbahyu2015irregular]):** Usar la estructura
+   de Hodge irregular de $\widehat{M}_\pi$ para acotar la dimensión del
+   grupo motivico desde abajo.
+ - **Variedades de caracteres salvajes (Boalch 2001):** La variedad de
+   caracteres salvajes de $\widehat{M}_\pi$ en $\mathbb{P}^1$ tiene
+   estructura simpléctica sobre $\overline{\mathbb{Q}}$; sus puntos
+   especiales podrían dar restricciones aritméticas sobre $C_{\mathrm{Stokes}}$.
+-- **Split Semi-Elliptic Conjecture:** Atacar directamente la instancia
+-  de Bertolin--Waldschmidt para $(E_{-1} \times \mathbb{G}_m, (O,1))$.
+-  Esta ruta puede ser más accesible que la GPC-V general porque se
+-  especializa a 1-motivos de dimensión 3.
++- **Split Semi-Elliptic Conjecture:** Atacar directamente la GPC para el
++  1-motivo $M_e = [\mathbb{Z} \to E_{-1} \times \mathbb{G}_m,\ 1 \mapsto (O, e)]$
++  descrito en el Candidato 6 (su formulación exacta como tupla de la
++  Conjetura 2.1 de Bertolin--Waldschmidt está pendiente). Esta ruta puede
++  ser más accesible que la GPC-V general porque se especializa a
++  1-motivos de dimensión 3.
+ 
+ ---
+ 
+@@ -843,9 +979,10 @@
+ - La construcción del D-módulo $\widehat{M}_\pi = \mathrm{FL}(M_\pi)$
+   que realiza dentro de este programa el primer acoplamiento genuino
+   regular--irregular en el contexto específico de $(\pi, e)$, junto con
+-  la demostración de que el producto externo no puede acoplar.
+-- La evidencia computacional de que $C_{\mathrm{Stokes}}$ es aritméticamente
+-  independiente de $\{\Omega_1, e, \pi\}$.
++  la demostración (caso lineal, Prop. 3.2) de que el producto externo no puede acoplar.
++- La evidencia computacional limitada (PSLQ lineal; sin relación
++  encontrada) compatible con $\mathcal{H}_{\mathrm{Stokes}}$ para el
++  invariante $C_{\mathrm{Stokes}}$, que no constituye una demostración.
+ - El resultado de que, entre los cinco candidatos naturales analizados,
+   ninguna hipótesis intermedia entre los resultados conocidos y Schanuel
+   es simultáneamente estrictamente más débil, verificable localmente y
+@@ -864,7 +1001,7 @@
+ Agradecemos a Cristiana Bertolin y Michel Waldschmidt, cuyo trabajo
+ sobre la Split Semi-Elliptic Conjecture (2025) proporcionó el marco
+ correcto para identificar la brecha central y el candidato intermedio
+-viable. A Javier Fresán y Andreas Jossen, cuya construcción de la
++viable. A Javier Fresán y Peter Jossen, cuya construcción de la
+ categoría de motivos exponenciales en 2019 es la infraestructura sobre
+ la que descansa el resultado técnico de la Sección 6.
+ 
+@@ -1021,14 +1158,14 @@
+ # Apéndice: BibTeX {-}
+ 
+ ```bibtex
+-@article{fresan2019exponential,
+-  author  = {Fres\'an, Javier and Jossen, Andreas},
+-  title   = {Exponential motives},
+-  year    = {2019},
+-  note    = {Preprint, people.math.ethz.ch/\~{}fresanrj/},
++@unpublished{fresan2019exponential,
++  author = {Fres\'an, Javier and Jossen, Peter},
++  title  = {Exponential motives},
++  year   = {2019},
++  note   = {Manuscrito no publicado (versi\'on de trabajo consultada el 30-nov-2026), disponible en \url{http://javier.fresan.perso.math.cnrs.fr/expmot.pdf}. En esa versi\'on, el Teorema~1.2.6 afirma que la categor\'ia de motivos exponenciales es tannakiana neutral con la realizaci\'on de Betti como funtor fibra; las citas a otros resultados (p.~ej.\ ``Thm.~6.4'') no est\'an verificadas.},
+ }
+ 
+-@article{katz1990exponential,
++@book{katz1990exponential,
+   author    = {Katz, Nicholas M.},
+   title     = {Exponential Sums and Differential Equations},
+   year      = {1990},
+@@ -1073,12 +1210,14 @@
+   year    = {2025},
+ }
+ 
+-@article{kawabe2026kummer,
+-  author  = {Kawabe, Daiki},
+-  title   = {Grothendieck's period conjecture for {K}ummer surfaces
+-             of self-product {CM} type},
+-  journal = {arXiv preprint arXiv:2303.05030v5},
+-  year    = {2026},
++@misc{kawabe2023kummer,
++  author        = {Kawabe, Daiki},
++  title         = {Grothendieck's period conjecture for {K}ummer surfaces
++                   of self-product {CM} type},
++  year          = {2023},
++  eprint        = {2303.05030},
++  archivePrefix = {arXiv},
++  note          = {Enviado a arXiv el 9-mar-2023; aceptado en Kyoto J.\ Math.\ (volumen y p\'aginas no verificados)},
+ }
+ 
+ @article{kahn2025fullness,
+@@ -1088,6 +1227,7 @@
+   volume  = {819},
+   pages   = {301--318},
+   year    = {2025},
++  note    = {arXiv:2303.06690; con ap\'endice de Cyril Demarche},
+ }
+ 
+ @book{deligne1970equations,
+@@ -1128,12 +1268,12 @@
+   year      = {2001},
+ }
+ 
+-@article{ramis1985filtration,
+-  author  = {Ramis, Jean-Pierre},
+-  title   = {Filtration {G}evrey sur le groupe de {G}alois d'une
+-             \'equation diff\'erentielle},
+-  journal = {C.I.M.E.},
+-  year    = {1985},
++@unpublished{ramis1985filtration,
++  author = {Ramis, Jean-Pierre},
++  title  = {Filtration {G}evrey sur le groupe de {P}icard--{V}essiot d'une
++            \'equation diff\'erentielle irr\'eguli\`ere},
++  year   = {1985},
++  note   = {Informes de Matem\'atica, Preprint IMPA, Serie A-045/85, 1--38},
+ }
+ 
+ @article{put2015stokes,
+@@ -1165,13 +1305,28 @@
+ @article{bertolinwaldschmidt2025,
+   author  = {Bertolin, Cristiana and Waldschmidt, Michel},
+   title   = {Variations on {S}chanuel's Conjecture for elliptic and quasi-elliptic functions {I}: the split case},
+-  journal = {arXiv preprint arXiv:2504.14048},
++  journal = {Hardy-Ramanujan Journal},
++  volume  = {48},
+   year    = {2025},
++  doi     = {10.46298/hrj.2026.15602},
++  note    = {Publicado en l\'inea el 27-abr-2026; preprint arXiv:2504.14048},
+ }
+ 
+ 
++@article{sabbahyu2015irregular,
++  author  = {Sabbah, Claude and Yu, Jeng-Daw},
++  title   = {On the irregular {H}odge filtration of exponentially twisted
++             mixed {H}odge modules},
++  journal = {Forum of Mathematics, Sigma},
++  volume  = {3},
++  pages   = {e9},
++  year    = {2015},
++  doi     = {10.1017/fms.2015.8},
++  note    = {arXiv:1406.1339; los autores publicaron una fe de erratas (correcci\'on de la prueba de (5.3))},
++}
++
+ @book{borel1987algebraic,
+-  author    = {Borel, A. and others},
++  author    = {Borel, A. and Grivel, P.-P. and Kaup, B. and Haefliger, A. and Malgrange, B. and Ehlers, F.},
+   title     = {Algebraic {D}-modules},
+   series    = {Perspectives in Mathematics},
+   volume    = {2},

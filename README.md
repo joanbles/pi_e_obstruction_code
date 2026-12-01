@@ -150,3 +150,12 @@ CITATION.cff
 License
 
 MIT License.
+
+## v2.5 (30-nov-2026) - Correcciones post-auditoría Muse + Claude
+**Errores corregidos:**
+- FL(L_pi): s-9/4 -> s-1/4 (verificación simbólica verif_fl.py)
+- y_reg no es solución homogénea: FL(L_pi) y_reg = 4/pi e^s, se requiere corrección de contorno. C_Stokes pasa a invariante numérico, no constante de Stokes usada en deducciones
+- Prop 3.2 restringida a caso lineal f(s)=as+b, contraejemplo f=s^2/2
+- (O,1) reconocido como neutro, excluido por hipótesis Split Semi-Elliptic (Opción A del parche)
+- Bib: Fresán-Jossen unpublished (Peter Jossen), Kawabe 2023 (arXiv:2303.05030), añade Sabbah-Yu 2015 con fe de erratas, Borel autores completos
+**Verificación:** verif_fl.py, verif_num.py, CHECKLIST_v2.5.md, docs/parche_v2.4_v2.5.diff
