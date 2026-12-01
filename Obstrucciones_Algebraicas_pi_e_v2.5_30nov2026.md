@@ -52,11 +52,12 @@ Las contribuciones concretas son cinco. Primera, la separación explícita
 de cuatro grupos distintos ---monodromía topológica local, grupo de Galois
 diferencial genérico, grupo de Mumford--Tate y grupo motivico numérico---
 en el punto CM $t_0 = -1$, que clarifica dónde colapsa la monodromía y
-dónde no. Segunda, la demostración de que
+dónde no. Segunda, el argumento heurístico de que
 $\mathrm{Hom}_{\mathcal{M}^{\exp}}(h^1(E_{-1}), \mathrm{Exp}(1)) = 0$
 ---la ausencia de morfismos cruzados entre la geometría elíptica CM y el
-factor exponencial--- vía la teoría de irregularidades de Malgrange y la
-fidelidad del funtor de realización de De Rham (Fresán--Jossen 2019).
+factor exponencial--- vía la teoría de irregularidades de Malgrange; la
+fidelidad del funtor de realización de de Rham que ese argumento
+necesitaría no está demostrada (Fresán--Jossen 2022, cf. Conj. 8.2.6).
 Tercera, la construcción y análisis explícito del D-módulo
 $\widehat{M}_\pi = \mathrm{FL}(M_\pi)$, la transformada de
 Fourier--Laplace del módulo de Picard--Fuchs de la familia de Legendre,
@@ -151,9 +152,10 @@ A diferencia de papers anteriores sobre este problema, este trabajo:
 A lo largo del paper: $k = \overline{\mathbb{Q}}$, $\mathcal{D}_X$
 denota el haz de operadores diferenciales sobre una variedad suave $X$,
 $\mathcal{M}^{\exp}(k)$ denota la categoría de motivos exponenciales de
-Fresán--Jossen (2019), $\mathrm{MIC}^{\mathrm{irr}}(k)$ denota la
-categoría de conexiones irregulares sobre $k$, y $\omega_{\mathrm{dR}}$
-denota el funtor de realización de De Rham.
+Fresán--Jossen (2022), $\mathrm{MIC}^{\mathrm{irr}}(k)$ denota la
+categoría de conexiones irregulares sobre $k$, y $\omega_{\mathrm{dR}}:
+\mathcal{M}^{\exp}(k) \to \mathrm{Vec}_k$ denota el funtor de
+realización de de Rham (FJ §8.2, Def. 8.2.2).
 
 Las etiquetas `[TEOREMA]`, `[CONJETURA]`, `[HEURÍSTICA]` y
 `[ESPECULACIÓN]` indican el estatus epistemológico de cada afirmación.
@@ -382,17 +384,26 @@ Ningún método actual cruza esta barrera de forma aritmética.
 
 ## La categoría de motivos exponenciales
 
-**Teorema 6.1** `[TEOREMA]` (Fresán--Jossen 2019 [@fresan2019exponential, Thm. 1.2.6]).
+**Teorema 6.1** `[TEOREMA]` (Fresán--Jossen 2022 [@fresan2022exponential, Thm. 1.2.6 = Thm. 4.4.1]).
 La categoría $\mathcal{M}^{\exp}(k)$ de motivos exponenciales sobre $k$
-es una **categoría tannakiana neutral** sobre $\mathbb{Q}$, equipada con
-funtores fibra exactos y $\otimes$-compatibles:
-$$\omega_{\mathrm{dR}}: \mathcal{M}^{\exp}(k) \to \mathrm{MIC}^{\mathrm{irr}}(k),
-\qquad \omega_B: \mathcal{M}^{\exp}(k) \to \mathrm{Vect}_{\mathbb{Q}}.$$
-El funtor $\omega_{\mathrm{dR}}$ es **fiel y exacto**.
+es una **categoría tannakiana neutral** sobre $\mathbb{Q}$, con funtor
+fibra de Betti $\omega_B: \mathcal{M}^{\exp}(k) \to \mathrm{Vect}_{\mathbb{Q}}$
+(FJ Thm. 1.2.6 = Thm. 4.4.1). La realización de de Rham es el funtor
+fibra $\omega_{\mathrm{dR}}: \mathcal{M}^{\exp}(k) \to \mathrm{Vec}_k$
+(FJ §8.2, Def. 8.2.2), obtenida de la realización de D-módulos del
+Capítulo 9 por transformada de Fourier (FJ Prop. 9.5.1). La fidelidad
+de $\omega_{\mathrm{dR}}$ **no** es un teorema de Fresán--Jossen: que
+la realización de períodos sea plenamente fiel es la Conjetura 8.2.6
+de Fresán--Jossen.
 
 Este es el marco correcto para alojar simultáneamente $h^1(E_{-1})$
 (motivo clásico, cuyo período es $\Omega_1$) y $\mathrm{Exp}(1)$ (motivo
 exponencial puro, cuyo período es $e$).
+
+Denotamos $R_{\mathcal{D}}(M)$ la realización de D-módulos del
+Capítulo 9 de Fresán--Jossen. La irregularidad (pendientes, factores
+$e^f$) es una propiedad de $R_{\mathcal{D}}(M)$, no del espacio
+vectorial $\omega_{\mathrm{dR}}(M)$.
 
 ## La demostración heurística de C3
 
@@ -404,23 +415,30 @@ $$\mathrm{Hom}_{\mathcal{M}^{\exp}}(M_{\mathrm{cl}},\, \mathrm{Exp}(1)) = 0.$$
 
 *Argumento (tres pasos).*
 
-**Paso 1 --- Inyección vía fidelidad.** Como $\omega_{\mathrm{dR}}$ es
-fiel (Fresán--Jossen Thm. 1.2.6), el mapa natural:
+**Paso 1 --- Inyección vía fidelidad (no justificada).** Para transferir
+la anulación del Paso 2 a $\mathcal{M}^{\exp}(k)$ haría falta que el
+mapa natural:
 $$\mathrm{Hom}_{\mathcal{M}^{\exp}}(M_{\mathrm{cl}},\, \mathrm{Exp}(1))
 \;\hookrightarrow\;
-\mathrm{Hom}_{\mathrm{MIC}^{\mathrm{irr}}}(\omega_{\mathrm{dR}}(M_{\mathrm{cl}}),\,
-\omega_{\mathrm{dR}}(\mathrm{Exp}(1)))$$
-es inyectivo. Por tanto basta demostrar que el miembro derecho es 0.
+\mathrm{Hom}_{\mathcal{D}}(R_{\mathcal{D}}(M_{\mathrm{cl}}),\,
+R_{\mathcal{D}}(\mathrm{Exp}(1)))$$
+fuera inyectivo. Esa inyección **no** está justificada por
+Fresán--Jossen Thm. 1.2.6, que solo afirma la estructura tannakiana
+con la realización de Betti como funtor fibra; la fidelidad de
+$\omega_{\mathrm{dR}}$ no es un teorema de Fresán--Jossen, y que la
+realización de períodos sea plenamente fiel es la Conjetura 8.2.6.
+Sin este paso, el Paso 2 no se transfiere a
+$\mathrm{Hom}_{\mathcal{M}^{\exp}}$.
 
 **Paso 2 --- Anulación en conexiones irregulares.** La irregularidad de
 una conexión plana en $\overline{\mathbb{Q}}((t^{-1}))$ es invariante
 bajo morfismos no nulos: un morfismo $f: V \to W$ de conexiones satisface
 $\mathrm{irr}(\mathrm{Im}\, f) \leq \min\{\mathrm{irr}(V), \mathrm{irr}(W)\}$.
 
-- $\omega_{\mathrm{dR}}(M_{\mathrm{cl}})$ tiene irregularidad 0 en
+- $R_{\mathcal{D}}(M_{\mathrm{cl}})$ tiene irregularidad 0 en
   $\infty$ (conexión regular singular: sus soluciones formales no tienen
   factores exponenciales).
-- $\omega_{\mathrm{dR}}(\mathrm{Exp}(1)) = \mathcal{D}/\mathcal{D}(\partial-1)$
+- $R_{\mathcal{D}}(\mathrm{Exp}(1)) = \mathcal{D}/\mathcal{D}(\partial-1)$
   tiene irregularidad 1 en $\infty$ (solución fundamental $e^t$, factor
   exponencial de pendiente 1).
 - $\mathrm{Exp}(1)$ es simple de rango 1: su único subobjeto no nulo
@@ -429,26 +447,31 @@ $\mathrm{irr}(\mathrm{Im}\, f) \leq \min\{\mathrm{irr}(V), \mathrm{irr}(W)\}$.
   un subobjeto no nulo de $\mathrm{Exp}(1)$ de irregularidad 0, pero
   $\mathrm{Exp}(1)$ no tiene tales subobjetos. Contradicción.
 
-Por tanto $\mathrm{Hom}_{\mathrm{MIC}^{\mathrm{irr}}} = 0$.
+Por tanto $\mathrm{Hom}_{\mathcal{D}}(R_{\mathcal{D}}(M_{\mathrm{cl}}), R_{\mathcal{D}}(\mathrm{Exp}(1))) = 0$ como cálculo en D-módulos.
 
-**Paso 3 --- Conclusión.** Por inyectividad del Paso 1:
-$\mathrm{Hom}_{\mathcal{M}^{\exp}} = 0$. *Fin del argumento heurístico.*
+**Paso 3 --- Conclusión (condicional).** La conclusión
+$\mathrm{Hom}_{\mathcal{M}^{\exp}} = 0$ se seguiría solo si valiera
+la inyectividad del Paso 1, que no está demostrada. *Fin del argumento heurístico.*
 
 **Corolario 6.3.**  Tomando $M_{\mathrm{cl}} = h^1(E_{-1})$:
 $$\mathrm{Hom}_{\mathcal{M}^{\exp}}(h^1(E_{-1}),\, \mathrm{Exp}(1)) = 0.$$
 
-**Nota sobre el estatus.** El argumento descansa en dos resultados
-publicados: (i) la fidelidad de $\omega_{\mathrm{dR}}$ sobre la
-categoría global $\mathcal{M}^{\exp}(k)$ (Fresán--Jossen 2019,
-Thm. 1.2.6) y (ii) la aditividad de la irregularidad en sucesiones
-exactas (Malgrange, Sabbah). El punto de quiebre potencial es el
-Paso 1: la fidelidad global de $\omega_{\mathrm{dR}}$ no garantiza
-automáticamente su restricción a la subcategoría
-$\langle h^1(E_{-1}),\, \mathrm{Exp}(1)\rangle \subset\mathcal{M}^{\exp}(k)$; en principio podrían existir morfismos
-motivicos que se anulen bajo $\omega_{\mathrm{dR}}$ al restringirse
-a esta subcategoría específica. Presentamos el argumento como una
-heurística técnica de alta plausibilidad, pendiente de auditoría
-independiente por especialistas en D-módulos irregulares.
+*Estatus.* El Corolario 6.3 hereda el estatus del Lema 6.2: sigue
+sin demostración y no puede citarse como teorema en secciones
+posteriores sin esta advertencia.
+
+**Nota sobre el estatus.** El argumento descansa en (i) la fidelidad
+de $\omega_{\mathrm{dR}}$ sobre la categoría global
+$\mathcal{M}^{\exp}(k)$ y (ii) la aditividad de la irregularidad en
+sucesiones exactas (Malgrange, Sabbah). El punto de quiebre es el
+Paso 1: la fidelidad de $\omega_{\mathrm{dR}}$ **no está demostrada**
+— Fresán--Jossen Thm. 1.2.6 solo da la estructura tannakiana con la
+realización de Betti como funtor fibra, y que la realización de
+períodos sea plenamente fiel es la Conjetura 8.2.6 de Fresán--Jossen.
+El Paso 2 es correcto como cálculo en D-módulos, pero sin el Paso 1
+no se transfiere a $\mathrm{Hom}$ en $\mathcal{M}^{\exp}(k)$.
+Presentamos el argumento como una heurística técnica, pendiente de
+auditoría independiente por especialistas en D-módulos irregulares.
 
 ## Ruta alternativa vía geometría perversa
 
@@ -458,7 +481,7 @@ de realización perversa:
 $$P: \mathcal{M}^{\exp}(k) \longrightarrow \mathrm{Perv}_0,$$
 donde $\mathrm{Perv}_0$ es la categoría tannakiana de haces perversos
 sobre $\mathbb{A}^1$ con singularidad en $0$, bajo convolución aditiva.
-El resultado central (Thm. 6.4 de Fresán--Jossen) afirma:
+El resultado central (Thm. 6.5.1 de Fresán--Jossen, el teorema de la parte fija, §6.5) afirma:
 
 > Un motivo exponencial es clásico si y solo si su realización perversa
 > es trivial (el objeto unidad $\delta_0$).
@@ -863,9 +886,9 @@ $\overline{\mathbb{Q}}$ cuyos períodos generen $\overline{\mathbb{Q}}(e)$.
 
 La GPC-V para motivos exponenciales es una extensión genuina de la
 conjetura original hacia la categoría $\mathcal{M}^{\exp}(k)$, que
-Fresán--Jossen formalizaron en 2019. No es una reformulación de
+Fresán--Jossen formalizaron en 2022. No es una reformulación de
 Grothendieck con nueva nomenclatura: es una conjetura distinta sobre
-objetos distintos en una categoría cuya teoría tiene apenas 7 años.
+objetos distintos en una categoría cuya teoría tiene apenas unos años.
 
 ## Comparación con el estado del arte
 
@@ -887,7 +910,7 @@ es el caso mínimo no cubierto.
 ## Variantes de GPC-V y cuál es suficiente
 
 La formulación utilizada en este trabajo es la de Fresán--Jossen
-(2019): para todo objeto $M \in \mathcal{M}^{\exp}(k)$, la dimensión
+(2022): para todo objeto $M \in \mathcal{M}^{\exp}(k)$, la dimensión
 del grupo de Galois motivico $G_{\mathrm{mot}}(M)$ coincide con el
 grado de trascendencia de su cuerpo de períodos $K(M)$ sobre
 $\mathbb{Q}$. Esta es la formulación más fuerte actualmente en la
@@ -899,8 +922,8 @@ demostrada--- basta una versión estrictamente más débil: la desigualdad
 $$\dim_{\mathbb{Q}} G_{\mathrm{mot}}(M) \leq
 \mathrm{trdeg}_{\mathbb{Q}}\, K(M)$$
 para $M = h^1(E_{-1}) \oplus \mathrm{Exp}(1)$, combinada con la
-cota inferior $\dim G_{\mathrm{mot}} \geq 3$ que proporciona el
-Lema 6.2. Ninguna de las variantes parciales conocidas actualmente
+cota inferior $\dim G_{\mathrm{mot}} \geq 3$ que proporcionaría el
+Lema 6.2 (heurístico, §6). Ninguna de las variantes parciales conocidas actualmente
 (Bertolin para 1-motivos con torsión CM, Fresán--Jossen para motivos
 exponenciales puros de rango 1) cubre este caso mixto.
 
@@ -916,7 +939,7 @@ independientes del problema $(\pi, e)$:
 **Línea 1 --- Construcción motivica.** Verificar si
 $\widehat{M}_\pi \in \mathcal{M}^{\exp}(k)$ como objeto de la categoría
 tannakiana. La convolución aditiva de Fresán--Jossen (§2.4 y §9.3 de
-[@fresan2019exponential]) y la compatibilidad de Laumon con estructura
+[@fresan2022exponential]) y la compatibilidad de Laumon con estructura
 de Hodge exponencial son las herramientas candidatas. Si $\widehat{M}_\pi$
 es un motivo exponencial, su realización Betti está bien definida y sus
 "períodos de Stokes" son aritméticamente significativos.
@@ -1002,8 +1025,8 @@ Agradecemos a Cristiana Bertolin y Michel Waldschmidt, cuyo trabajo
 sobre la Split Semi-Elliptic Conjecture (2025) proporcionó el marco
 correcto para identificar la brecha central y el candidato intermedio
 viable. A Javier Fresán y Peter Jossen, cuya construcción de la
-categoría de motivos exponenciales en 2019 es la infraestructura sobre
-la que descansa el resultado técnico de la Sección 6.
+categoría de motivos exponenciales en 2022 es la infraestructura sobre
+la que descansa la discusión de la Sección 6.
 
 *"El problema permanece abierto. El mapa es la contribución."*
 
@@ -1158,11 +1181,11 @@ corresponden exclusivamente al autor.
 # Apéndice: BibTeX {-}
 
 ```bibtex
-@unpublished{fresan2019exponential,
+@unpublished{fresan2022exponential,
   author = {Fres\'an, Javier and Jossen, Peter},
   title  = {Exponential motives},
-  year   = {2019},
-  note   = {Manuscrito no publicado (versi\'on de trabajo consultada el 30-nov-2026), disponible en \url{http://javier.fresan.perso.math.cnrs.fr/expmot.pdf}. En esa versi\'on, el Teorema~1.2.6 afirma que la categor\'ia de motivos exponenciales es tannakiana neutral con la realizaci\'on de Betti como funtor fibra; las citas a otros resultados (p.~ej.\ ``Thm.~6.4'') no est\'an verificadas.},
+  year   = {2022},
+  note   = {Manuscrito no publicado (versi\'on de trabajo consultada el 1-dic-2026), disponible en \url{http://javier.fresan.perso.math.cnrs.fr/expmot.pdf}. En esa versi\'on, el Teorema~1.2.6 afirma que la categor\'ia de motivos exponenciales es tannakiana neutral con la realizaci\'on de Betti como funtor fibra; la fidelidad de la realizaci\'on de de Rham no es un teorema del manuscrito (cf. Conj.~8.2.6). El resultado citado en el texto como ``Thm.~6.4'' es el Teorema~6.5.1 (teorema de la parte fija).},
 }
 
 @book{katz1990exponential,
